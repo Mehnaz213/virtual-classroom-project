@@ -1,0 +1,49 @@
+# Render Blueprint Configuration
+# This file enables Infrastructure as Code deployment to Render
+
+services:
+  # PostgreSQL Database
+  - type: pserv
+    name: focusmate-db
+    region: oregon
+    plan: free
+    databaseName: classroom_prod
+    databaseUser: focusmate
+    ipAllowList: []
+
+  # Backend Web Service (FastAPI)
+  - type: web
+    name: focusmate-backend
+    runtime: docker
+    region: oregon
+    plan: free
+    repo: https://github.com/Mehnaz213/virtual-classroom-project
+    branch: main
+    rootDir: backend
+    dockerfilePath: backend/Dockerfile.prod
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: DATABASE_URL
+        fromDatabase:
+          name: focusmate-db
+          property: connectionString
+      - key: APP_SECRET_KEY
+        generateValue: true
+      - key: ALLOWED_ORIGINS
+        value: '["https://focusmate-frontend.vercel.app"]'
+      - key: ACCESS_TOKEN_EXPIRE_MINUTES
+        value: 60
+      - key: MEDIA_TMP_DIR
+        value: /tmp/frames
+      - key: REPORTS_DIR
+        value: /tmp/reports
+    healthCheckPath: /docs
+    autoDeploy: true
+
+databases:
+  - name: focusmate-db
+    databaseName: classroom_prod
+    user: focusmate
+    plan: free
+    region: oregon
