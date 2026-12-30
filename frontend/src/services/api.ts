@@ -25,7 +25,7 @@ export type RegisterPayload = {
   email: string;
   password: string;
   full_name: string;
-  role: 'TEACHER' | 'STUDENT';
+  role: 'teacher' | 'student';
 };
 
 export type TokenResponse = {

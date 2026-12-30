@@ -12,7 +12,7 @@ const RegisterPage = () => {
     password: '',
     confirmPassword: '',
     fullName: '',
-    role: 'STUDENT' as 'TEACHER' | 'STUDENT'
+    role: 'student' as 'teacher' | 'student'
   });
   const [error, setError] = useState('');
 
@@ -47,7 +47,7 @@ const RegisterPage = () => {
         email: form.email,
         password: form.password,
         full_name: form.fullName,
-        role: form.role.toLowerCase() as 'teacher' | 'student'
+        role: form.role
       });
     } catch (err) {
       setError('Unable to register. Please try again.');
@@ -113,11 +113,11 @@ const RegisterPage = () => {
             I am a:
             <select
               value={form.role}
-              onChange={(e) => setForm({ ...form, role: e.target.value as 'TEACHER' | 'STUDENT' })}
+              onChange={(e) => setForm({ ...form, role: e.target.value as 'teacher' | 'student' })}
               required
             >
-              <option value="STUDENT">Student</option>
-              <option value="TEACHER">Teacher</option>
+              <option value="student">Student</option>
+              <option value="teacher">Teacher</option>
             </select>
           </label>
 
