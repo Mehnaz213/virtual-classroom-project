@@ -27,7 +27,7 @@ services:
       - key: APP_SECRET_KEY
         generateValue: true
       - key: ALLOWED_ORIGINS
-        value: '["https://focusmate-frontend-one.vercel.app"]'
+        value: "[\"https://focusmate-frontend-one.vercel.app\"]"
       - key: ACCESS_TOKEN_EXPIRE_MINUTES
         value: "60"
       - key: MEDIA_TMP_DIR
@@ -36,3 +36,4 @@ services:
         value: /tmp/reports
     healthCheckPath: /docs
     autoDeploy: true
+
