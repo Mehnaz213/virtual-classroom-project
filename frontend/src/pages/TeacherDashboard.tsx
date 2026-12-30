@@ -151,6 +151,19 @@ const TeacherDashboard = () => {
               {creating ? 'Creating…' : 'Create & Go Live'}
             </button>
           </form>
+          {selectedSession && (
+            <div style={{ marginTop: '1rem', padding: '1rem', background: 'var(--surface-2)', borderRadius: '8px' }}>
+              <p style={{ fontSize: '0.9rem', marginBottom: '0.5rem', color: 'var(--text-2)' }}>
+                <strong>Share this code with students:</strong>
+              </p>
+              <p style={{ fontSize: '1.5rem', fontWeight: 'bold', color: 'var(--primary)', letterSpacing: '0.1em' }}>
+                {selectedCode}
+              </p>
+              <p style={{ fontSize: '0.8rem', marginTop: '0.5rem', color: 'var(--text-2)' }}>
+                Students can join at: <strong>{window.location.origin}/student</strong>
+              </p>
+            </div>
+          )}
         </div>
         <div className="card">
           <header className="card-header">

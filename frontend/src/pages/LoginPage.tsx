@@ -4,12 +4,6 @@ import { Link, useNavigate } from 'react-router-dom';
 
 import { useAuth } from '../context/AuthContext';
 
-const presetCredentials = [
-  { label: 'Demo Teacher', email: 'teacher@example.com', password: 'teach123' },
-  { label: 'Student 1', email: 'student1@example.com', password: 'study123' },
-  { label: 'Student 2', email: 'student2@example.com', password: 'study123' },
-];
-
 const LoginPage = () => {
   const { login, loading, user } = useAuth();
   const navigate = useNavigate();
@@ -65,20 +59,6 @@ const LoginPage = () => {
             {loading ? 'Signing in…' : 'Sign in'}
           </button>
         </form>
-        <div className="preset-container">
-          <p>Need demo credentials?</p>
-          <div className="preset-buttons">
-            {presetCredentials.map((cred) => (
-              <button
-                key={cred.email}
-                type="button"
-                onClick={() => setForm({ email: cred.email, password: cred.password })}
-              >
-                {cred.label}
-              </button>
-            ))}
-          </div>
-        </div>
         
         <div className="auth-links">
           <p>
