@@ -6,19 +6,17 @@ databases:
     databaseName: classroom_prod
     user: focusmate
     plan: free
-    region: oregon
 
 services:
   # Backend Web Service (FastAPI)
   - type: web
     name: focusmate-backend
     runtime: docker
-    region: oregon
     plan: free
     repo: https://github.com/Mehnaz213/virtual-classroom-project
     branch: main
     rootDir: backend
-    dockerfilePath: backend/Dockerfile.prod
+    dockerfilePath: ./Dockerfile.prod
     envVars:
       - key: ENVIRONMENT
         value: production
