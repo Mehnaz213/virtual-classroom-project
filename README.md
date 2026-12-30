@@ -14,6 +14,9 @@ Real-time classroom engagement analysis using Computer Vision, Gaze Tracking, He
 ![TensorFlow](https://img.shields.io/badge/TensorFlow-AI-FF6F00)
 ![Chrome Extension](https://img.shields.io/badge/Chrome-Extension-green)
 ![License](https://img.shields.io/badge/License-MIT-purple)
+![Deployment](https://img.shields.io/badge/Deployment-Live-brightgreen)
+![Vercel](https://img.shields.io/badge/Vercel-Frontend-black)
+![Render](https://img.shields.io/badge/Render-Backend-46E3B7)
 
 </div>
 
@@ -309,7 +312,56 @@ python ml/eval.py
 
 # 🚀 Deployment
 
-The application supports deployment using Docker.
+## Production Deployment
+
+**Focus Mate is deployed and live!**
+
+### 🌐 Live Application
+
+- **Frontend:** [https://focusmate-frontend-one.vercel.app](https://focusmate-frontend-one.vercel.app)
+- **Backend API:** [https://focusmate-backend-54r1.onrender.com](https://focusmate-backend-54r1.onrender.com)
+- **API Documentation:** [https://focusmate-backend-54r1.onrender.com/docs](https://focusmate-backend-54r1.onrender.com/docs)
+
+### 📦 Deployment Stack
+
+| Component | Platform | Status |
+|-----------|----------|--------|
+| Frontend | Vercel | ✅ Live |
+| Backend | Render | ✅ Live |
+| Database | Render PostgreSQL | ✅ Connected |
+
+### 🎯 Quick Start (Production)
+
+#### For Teachers:
+1. Visit [https://focusmate-frontend-one.vercel.app](https://focusmate-frontend-one.vercel.app)
+2. Click "Register" → Select "Teacher"
+3. Create a classroom and share the join code with students
+
+#### For Students:
+1. Visit [https://focusmate-frontend-one.vercel.app](https://focusmate-frontend-one.vercel.app)
+2. Click "Register" → Select "Student"
+3. Navigate to `/student` and enter the classroom code
+
+### 📋 Production Features
+
+- ✅ Real-time WebSocket connections
+- ✅ HTTPS encryption
+- ✅ CORS properly configured
+- ✅ JWT authentication
+- ✅ PostgreSQL database
+- ✅ Automated deployments from GitHub
+
+### 🔄 Continuous Deployment
+
+The application is configured for continuous deployment:
+- **Frontend:** Auto-deploys to Vercel on push to `main` branch
+- **Backend:** Auto-deploys to Render on push to `main` branch
+
+---
+
+## Local Development Deployment
+
+The application also supports local deployment using Docker.
 
 ```bash
 docker-compose up --build
@@ -322,15 +374,13 @@ Services Included:
 - PostgreSQL Database
 - AI Inference Pipeline
 
-Production deployment can be hosted on:
+### Additional Hosting Options:
 
-- Render
 - Railway
 - Fly.io
 - AWS EC2
 - Azure App Service
 - Google Cloud Platform
-```
 
 # 🚀 Future Enhancements
 
