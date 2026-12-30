@@ -15,9 +15,8 @@ services:
     plan: free
     repo: https://github.com/Mehnaz213/virtual-classroom-project
     branch: main
-    rootDir: backend
-    dockerfilePath: Dockerfile.prod
-    dockerContext: .
+    dockerfilePath: backend/Dockerfile.prod
+    dockerContext: backend
     envVars:
       - key: ENVIRONMENT
         value: production
