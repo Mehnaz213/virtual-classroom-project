@@ -17,13 +17,13 @@
                    }
                ],
     "env":  {
-                "VITE_API_URL":  "https://focusmate-backend-54r1onrender.com/api",
-                "VITE_WS_URL":  "wss://focusmate-backend-54r1onrender.com"
+                "VITE_API_URL":  "https://focusmate-backend-54r1.onrender.com/api",
+                "VITE_WS_URL":  "wss://focusmate-backend-54r1.onrender.com"
             },
     "build":  {
                   "env":  {
-                              "VITE_API_URL":  "https://focusmate-backend-54r1onrender.com/api",
-                              "VITE_WS_URL":  "wss://focusmate-backend-54r1onrender.com"
+                              "VITE_API_URL":  "https://focusmate-backend-54r1.onrender.com/api",
+                              "VITE_WS_URL":  "wss://focusmate-backend-54r1.onrender.com"
                           }
               },
     "framework":  "vite"
