@@ -16,7 +16,7 @@ services:
     repo: https://github.com/Mehnaz213/virtual-classroom-project
     branch: main
     rootDir: backend
-    dockerfilePath: ./Dockerfile.prod
+    dockerfilePath: Dockerfile.prod
     dockerContext: .
     envVars:
       - key: ENVIRONMENT
