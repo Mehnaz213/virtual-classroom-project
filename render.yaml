@@ -1,16 +1,14 @@
 # Render Blueprint Configuration
 # This file enables Infrastructure as Code deployment to Render
 
-services:
-  # PostgreSQL Database
-  - type: pserv
-    name: focusmate-db
-    region: oregon
-    plan: free
+databases:
+  - name: focusmate-db
     databaseName: classroom_prod
-    databaseUser: focusmate
-    ipAllowList: []
+    user: focusmate
+    plan: free
+    region: oregon
 
+services:
   # Backend Web Service (FastAPI)
   - type: web
     name: focusmate-backend
@@ -31,19 +29,12 @@ services:
       - key: APP_SECRET_KEY
         generateValue: true
       - key: ALLOWED_ORIGINS
-        value: '["https://focusmate-frontend.vercel.app"]'
+        value: '["https://focusmate-frontend-one.vercel.app"]'
       - key: ACCESS_TOKEN_EXPIRE_MINUTES
-        value: 60
+        value: "60"
       - key: MEDIA_TMP_DIR
         value: /tmp/frames
       - key: REPORTS_DIR
         value: /tmp/reports
     healthCheckPath: /docs
     autoDeploy: true
-
-databases:
-  - name: focusmate-db
-    databaseName: classroom_prod
-    user: focusmate
-    plan: free
-    region: oregon
