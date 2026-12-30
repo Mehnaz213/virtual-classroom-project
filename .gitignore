@@ -11,9 +11,19 @@ venv/
 env/
 backend/.venv/
 
-# Environment variables
+# Environment variables (NEVER commit these!)
 .env
 .env.*
+.env.local
+.env.production
+.env.development
+backend/.env
+frontend/.env
+
+# Keep .env.example files (these are templates)
+!.env.example
+!backend/.env.example
+!frontend/.env.example
 
 # Databases
 *.db

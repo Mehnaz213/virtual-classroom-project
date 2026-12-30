@@ -47,7 +47,7 @@ const RegisterPage = () => {
         email: form.email,
         password: form.password,
         full_name: form.fullName,
-        role: form.role.toLowerCase() as 'teacher' | 'student'
+        role: form.role as 'TEACHER' | 'STUDENT'
       });
     } catch (err) {
       setError('Unable to register. Please try again.');

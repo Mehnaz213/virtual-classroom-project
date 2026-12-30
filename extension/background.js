@@ -1,6 +1,9 @@
 // Focus Mate Extension - Background Service Worker
 // Handles tab switch detection, lock mode enforcement, and API communication
 
+// Default API base - update this after deploying to production
+// For production: 'https://your-backend.onrender.com/api'
+// For local dev: 'http://localhost:8000/api'
 const DEFAULT_API_BASE = 'http://localhost:8000/api';
 const THROTTLE_MS = 1500;
 const RETRY_DELAYS = [1000, 3000, 5000, 10000]; // Exponential backoff
@@ -175,7 +178,13 @@ chrome.webNavigation.onBeforeNavigate.addListener((details) => {
   if (state.lockMode && details.frameId === 0) {
     // Main frame navigation in lock mode
     chrome.tabs.get(details.tabId, (tab) => {
-      if (tab && !tab.url.includes('localhost:5173') && !tab.url.includes('focusmate')) {
+      // Allow navigation to Focus Mate domains (localhost or production)
+      const isFocusMateUrl = tab.url.includes('localhost:5173') || 
+                             tab.url.includes('localhost') || 
+                             tab.url.includes('vercel.app') ||
+                             tab.url.includes('focusmate');
+      
+      if (tab && !isFocusMateUrl) {
         // Block navigation and count as violation
         console.log('[Focus Mate] Blocked navigation in lock mode:', details.url);
         handleVisibilityChange(false, true);

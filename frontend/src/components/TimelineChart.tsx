@@ -20,7 +20,7 @@ const TimelineChart = ({ data }: Props) => {
     );
   }
 
-  const topLabels = data.map((point) => point.labels?.[0]?.name ?? 'unknown');
+  // const topLabels = data.map((point) => point.labels?.[0]?.name ?? 'unknown');
   
   // Map labels to attention scores for wavy line
   const getAttentionScore = (label: string): number => {

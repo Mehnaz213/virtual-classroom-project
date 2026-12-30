@@ -1,5 +1,4 @@
 import type { AttentionLabel, LabelConfidence } from '../types';
-import { ATTENTION_LABELS } from '../utils/labels';
 
 export type CalibrationData = {
   yawOffset: number;
